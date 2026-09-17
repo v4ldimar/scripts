@@ -1,14 +1,16 @@
 # Windows setup restore
 
-Copy this folder to a location that survives the Windows wipe. After Windows is reinstalled, sign in once and open **Git Bash**. WinGet is provided by Microsoft’s App Installer and may not work until the first interactive sign-in.
+Copy this folder to a location that survives the Windows wipe. After Windows is reinstalled, sign in once and open **PowerShell**. WinGet is provided by Microsoft’s App Installer and may not work until the first interactive sign-in.
 
 Run:
 
-```bash
-./setup-apps.sh
+```powershell
+.\setup-apps.ps1
 ```
 
-Preview the commands first with `./setup-apps.sh --dry-run`. To retry one application, use for example `./setup-apps.sh --only dbeaver`.
+If Windows blocks the script with an execution-policy error, run it as `powershell -ExecutionPolicy Bypass -File .\setup-apps.ps1` instead.
+
+Preview the commands first with `.\setup-apps.ps1 -DryRun`. To retry one application, use for example `.\setup-apps.ps1 -Only dbeaver` (comma-separate multiple names).
 
 The script installs Teams, Chrome, DBeaver Community, Notepad++, Git for Windows, VS Code Insiders, Azure Storage Explorer, Postman, XrmToolBox, NVM for Windows, Docker Desktop per user, and Visual Studio 2026 Professional stable. Visual Studio requires administrator elevation. Docker’s WSL 2 and virtualization prerequisites may require administrator or corporate policy changes.
 

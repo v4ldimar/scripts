@@ -43,3 +43,6 @@ Run a command with `--help` to see its options and configuration.
 - windows/
 	- timezone/set-norway.sh - Save the current Windows time zone and switch to W. Europe Standard Time (Norway). *Requirements:* Bash (Git Bash or WSL on Windows), tzutil.exe.
 	- timezone/restore-local.sh - Restore the saved Windows time zone from state, or set an explicitly supplied time zone ID. *Requirements:* Bash (Git Bash or WSL on Windows), tzutil.exe.
+
+- windows-setup/
+	- setup-apps.ps1 - Restore the selected Windows applications from a fresh install using WinGet and official installers. *Requirements:* PowerShell 5.1+, Windows 10/11, WinGet.

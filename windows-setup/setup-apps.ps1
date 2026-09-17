@@ -70,7 +70,7 @@ function Install-WingetApp {
         Write-Log "OK    $Name"
     } else {
         $failures.Add($Name)
-        Write-Log "FAIL  $Name: WinGet returned a failure (the installer may require elevation or a different scope)"
+        Write-Log "FAIL  ${Name}: WinGet returned a failure (the installer may require elevation or a different scope)"
     }
 }
 

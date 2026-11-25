@@ -43,6 +43,11 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
         action="store_true",
         help=r"match legacy test(...) commit prefixes, with or without a trailing colon",
     )
+    pattern_group.add_argument(
+        "--all-my-commits",
+        action="store_true",
+        help="match every commit authored by the repo's git user.email, test or not",
+    )
     parser.add_argument(
         "--all-parents",
         action="store_true",
@@ -52,20 +57,23 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
 
 
 def git_commits(args: argparse.Namespace) -> List[Tuple[str, str]]:
-    pattern = (
-        TEST_COMMITS_PATTERN
-        if args.test_commits
-        else args.pattern or DEFAULT_PATTERN
-    )
-    command = [
-        "git",
-        "-C",
-        str(args.repo),
-        "log",
-        "--extended-regexp",
-        f"--grep={pattern}",
-        "--format=%H%x00%s",
-    ]
+    command = ["git", "-C", str(args.repo), "log", "--format=%H%x00%s"]
+    if args.all_my_commits:
+        email = subprocess.run(
+            ["git", "-C", str(args.repo), "config", "user.email"],
+            stdout=subprocess.PIPE,
+            text=True,
+        ).stdout.strip()
+        if not email:
+            raise RuntimeError("git user.email is not configured")
+        command += ["--fixed-strings", f"--author=<{email}>"]
+    else:
+        pattern = (
+            TEST_COMMITS_PATTERN
+            if args.test_commits
+            else args.pattern or DEFAULT_PATTERN
+        )
+        command += ["--extended-regexp", f"--grep={pattern}"]
     if not args.all_parents:
         command.append("--first-parent")
     command.append(args.revision)

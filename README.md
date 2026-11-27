@@ -37,6 +37,9 @@ Run a command with `--help` to see its options and configuration.
 - nuget/
 	- push/push.sh - Push NuGet packages using dotenv-managed profiles, with interactive add/remove/list flows and non-interactive CI support. *Requirements:* Bash 3.2+, dotnet CLI, mktemp.
 
+- odysseus/
+	- odysseus.sh - Set up and launch Odysseus with llmfit model selection, mtplx on Apple Silicon or llama.cpp on 64-bit Linux/Intel Mac, and an optional Mac app wrapper. *Requirements:* Bash 3.2+, git, curl, Python 3.11+, jq, llmfit 1.1.21+, Homebrew/mtplx or llama.cpp; see [setup and usage](odysseus/README.md).
+
 - password/
 	- generate.sh - Generate pronounceable passwords in three six-character groups with exactly one uppercase letter and one digit. *Requirements:* Bash 3.2+, od, readable /dev/urandom (Linux or macOS).
 
